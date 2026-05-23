@@ -1,0 +1,270 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0f1419;
+  --surface: #1a2332;
+  --text: #e8edf4;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --border: #2d3a4f;
+  --header-bg: #1e3a5f;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* —— index.html —— */
+.page-index {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.page-index h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.25rem;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+
+.page-index h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.25rem;
+  color: var(--muted);
+}
+
+.page-index p {
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+
+.page-index img {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin: 1.5rem 0;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.page-index ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-index li {
+  padding: 0.65rem 1rem;
+  margin-bottom: 0.5rem;
+  background: var(--surface);
+  border-radius: 6px;
+  border-left: 3px solid var(--accent);
+}
+
+/* —— business-card.html —— */
+.page-business-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.page-business-card header,
+.page-business-card main {
+  width: 100%;
+  max-width: 22rem;
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.page-business-card header {
+  text-align: center;
+  border-radius: 12px 12px 0 0;
+  padding-bottom: 1rem;
+}
+
+.page-business-card header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.page-business-card header h2 {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.page-business-card hr {
+  display: none;
+}
+
+.page-business-card main {
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  margin-top: -1px;
+  padding-top: 1.25rem;
+}
+
+.page-business-card section h2,
+.page-business-card nav h2 {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.page-business-card section p {
+  margin: 0.35rem 0;
+}
+
+.page-business-card address {
+  margin-top: 0.75rem;
+  font-style: normal;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.page-business-card nav {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.page-business-card nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.page-business-card nav a {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  background: var(--bg);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.page-business-card nav a:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.page-business-card footer {
+  width: 100%;
+  max-width: 22rem;
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.page-business-card footer p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* —— schedule.html —— */
+.page-schedule {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+.page-schedule h1 {
+  margin: 0 0 1.5rem;
+  font-size: 1.75rem;
+  text-align: center;
+  color: var(--accent);
+}
+
+.page-schedule table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+}
+
+.page-schedule caption {
+  padding: 1rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  caption-side: top;
+  text-align: center;
+  color: var(--text);
+}
+
+.page-schedule thead {
+  background: var(--header-bg);
+}
+
+.page-schedule th,
+.page-schedule td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border: 1px solid var(--border);
+}
+
+.page-schedule th {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.page-schedule tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.page-schedule tbody tr:hover {
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.page-schedule td:first-child {
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.page-schedule td:empty {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 640px) {
+  .page-schedule table {
+    font-size: 0.85rem;
+  }
+
+  .page-schedule th,
+  .page-schedule td {
+    padding: 0.5rem 0.6rem;
+  }
+}
