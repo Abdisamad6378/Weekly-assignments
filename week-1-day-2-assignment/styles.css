@@ -1,0 +1,347 @@
+/* ============================================
+   Week 1 Day 2 — CSS Styling Challenge
+   Shared variables and base styles
+   ============================================ */
+
+:root {
+  --brand: #2563eb;
+  --brand-dark: #1d4ed8;
+  --page-bg: #f5f5f5;
+  --card-bg: #ffffff;
+  --text: #1f2937;
+  --text-muted: #6b7280;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 12px 32px rgba(37, 99, 235, 0.15);
+  --radius: 12px;
+  --font: "Inter", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  line-height: 1.6;
+  color: var(--text);
+}
+
+a {
+  color: var(--brand);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--brand-dark);
+}
+
+/* ============================================
+   Task 1: Business Card
+   ============================================ */
+
+.business-card-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background-color: var(--page-bg);
+}
+
+/* Card container — centred, white, shadow, left accent border */
+.business-card-page .card {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 2rem;
+  background-color: var(--card-bg);
+  border-radius: var(--radius);
+  border-left: 4px solid var(--brand);
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.business-card-page .card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.business-card-page header {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+/* Name uses Google Font Inter */
+.business-card-page header h1 {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.business-card-page header h2 {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.business-card-page hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 1.25rem 0;
+}
+
+/* Contact section — consistent spacing */
+.business-card-page .contact,
+.business-card-page nav {
+  margin-bottom: 1.25rem;
+}
+
+.business-card-page section h2,
+.business-card-page nav h2 {
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.business-card-page section p {
+  margin: 0 0 0.65rem;
+  padding: 0.15rem 0;
+}
+
+.business-card-page address {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  font-style: normal;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Links — brand colour, no underline, hover */
+.business-card-page a {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.business-card-page nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.business-card-page footer {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+  text-align: center;
+}
+
+.business-card-page footer p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   Task 2 & 3: Pricing Cards + Responsive
+   ============================================ */
+
+.pricing-page {
+  min-height: 100vh;
+  background-color: var(--page-bg);
+  padding: 2.5rem 1.25rem;
+}
+
+.pricing {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pricing h1 {
+  margin: 0 0 0.5rem;
+  text-align: center;
+  font-size: 2rem;
+  color: var(--text);
+}
+
+.pricing-intro {
+  margin: 0 0 2.5rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Flexbox row — cards side by side on desktop */
+.pricing-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 1.5rem;
+}
+
+.pricing-card {
+  position: relative;
+  flex: 1 1 280px;
+  max-width: 350px;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.5rem;
+  background-color: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid #e5e7eb;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Bonus: hover lift on cards */
+.pricing-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.pricing-card h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+  color: var(--text);
+}
+
+.pricing-card .price {
+  margin: 0 0 1.25rem;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--brand);
+  line-height: 1.2;
+}
+
+.pricing-card .currency {
+  font-size: 1rem;
+  font-weight: 600;
+  vertical-align: super;
+}
+
+.pricing-card .period {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.pricing-card ul {
+  flex-grow: 1;
+  margin: 0 0 1.5rem;
+  padding: 0 0 0 1.25rem;
+  color: var(--text-muted);
+}
+
+.pricing-card li {
+  margin-bottom: 0.5rem;
+}
+
+/* Pro card — highlighted */
+.pricing-card--featured {
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 40%);
+  border: 2px solid var(--brand);
+  transform: scale(1.05);
+  z-index: 1;
+}
+
+.pricing-card--featured:hover {
+  transform: scale(1.05) translateY(-6px);
+}
+
+.badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.35rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background-color: var(--brand);
+  border-radius: 999px;
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--brand);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--brand-dark);
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn--primary {
+  background-color: var(--brand-dark);
+}
+
+/* ============================================
+   Task 3: Responsive — stack on mobile (≤768px)
+   ============================================ */
+
+@media (max-width: 768px) {
+  .pricing-page {
+    padding: 1.5rem 1rem;
+  }
+
+  .pricing h1 {
+    font-size: 1.5rem;
+  }
+
+  .pricing-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .pricing-card {
+    width: 100%;
+    max-width: 100%;
+    flex: 1 1 auto;
+  }
+
+  .pricing-card--featured {
+    transform: none;
+    order: -1;
+  }
+
+  .pricing-card--featured:hover {
+    transform: translateY(-6px);
+  }
+}
+
+/* Desktop: explicit side-by-side layout (>768px) */
+@media (min-width: 769px) {
+  .pricing-card {
+    max-width: 350px;
+  }
+}
